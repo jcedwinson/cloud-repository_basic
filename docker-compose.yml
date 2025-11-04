@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  drf_app:
+    build: ./DRF_project
+    container_name: cloud_drf_app
+    env_file:
+      - ./DRF_project/.env.prod
+    command: sh -c "./wait_for_cloudsql.sh"
+
+  fastapi_app:
+    build: ./FASTAPI_project
+    container_name: cloud_fastapi_app
+    env_file:
+      - ./FASTAPI_project/.env.prod
+    command: sh -c "./wait_for_cloudsql.sh"
